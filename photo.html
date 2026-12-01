@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анализ фото растения</title>
+</head>
+<body>
+  <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
+  <h1>Анализ фото растения</h1>
+
+  <h3>Мои аллергии</h3>
+  <label><input type="checkbox" class="allergy" value="Берёза"> Берёза</label><br>
+  <label><input type="checkbox" class="allergy" value="Полынь"> Полынь</label><br>
+  <label><input type="checkbox" class="allergy" value="Амброзия"> Амброзия</label>
+
+  <h3>Фото растения</h3>
+  <input type="file" id="file" accept="image/*"><br>
+  <img id="preview" style="max-width:100%; max-height:300px; display:none; margin-top:10px"><br>
+  <button id="go">Анализировать</button>
+  <p id="out"></p>
+
+  <p><small>Фото остаётся только в твоём браузере и никуда не отправляется.
+  Это не медицинская рекомендация.</small></p>
+
+  <script>
+    const boxes = document.querySelectorAll(".allergy");
+    const file = document.getElementById("file");
+    const preview = document.getElementById("preview");
+    const out = document.getElementById("out");
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("allergies") || "[]");
+      boxes.forEach(b => { b.checked = saved.includes(b.value); });
+    } catch (e) {}
+
+    function selected() {
+      return Array.from(boxes).filter(b => b.checked).map(b => b.value);
+    }
+    boxes.forEach(b => b.onchange = () => {
+      try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
+    });
+
+    file.onchange = () => {
+      const f = file.files[0];
+      if (!f) return;
+      preview.src = URL.createObjectURL(f);
+      preview.style.display = "block";
+    };
+
+    document.getElementById("go").onclick = () => {
+      if (!file.files[0]) { out.textContent = "Сначала выбери фото."; return; }
+      const a = selected();
+      out.textContent = "ИИ пока не подключён. Здесь появится название растения и "
+        + "сравнение с твоими аллергиями: " + (a.length ? a.join(", ") : "не выбраны") + ".";
+    };
+  </script>
+</body>
+</html>
