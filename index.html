@@ -31,7 +31,7 @@
       const m = Number(monthSel.value);
       const list = city.plants.filter(p => m >= p.start && m <= p.end);
       result.innerHTML = list.length
-        ? list.map(p => <li>${p.name}</li>).join("")
+        ? list.map(p => "<li>" + p.name + "</li>").join("")
         : "<li>В этом месяце ничего из списка не цветёт</li>";
     }
 
