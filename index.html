@@ -7,6 +7,44 @@
 </head>
 <body>
   <h1>Пыльцевой календарь Казахстана</h1>
-  <p>Что и когда цветёт в вашем городе. Сайт в разработке.</p>
+  <p>Что и когда цветёт в вашем городе. Данные пока примерные.</p>
+
+  <label>Город: <select id="city"></select></label>
+  <label>Месяц: <select id="month"></select></label>
+
+  <h2>Сейчас цветёт:</h2>
+  <ul id="result"></ul>
+
+  <script>
+    const months = ["Январь","Февраль","Март","Апрель","Май","Июнь",
+      "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+    const citySel = document.getElementById("city");
+    const monthSel = document.getElementById("month");
+    const result = document.getElementById("result");
+    let data;
+
+    months.forEach((m, i) => monthSel.add(new Option(m, i + 1)));
+    monthSel.value = new Date().getMonth() + 1;
+
+    function render() {
+      const city = data.cities.find(c => c.name === citySel.value);
+      const m = Number(monthSel.value);
+      const list = city.plants.filter(p => m >= p.start && m <= p.end);
+      result.innerHTML = list.length
+        ? list.map(p => <li>${p.name}</li>).join("")
+        : "<li>В этом месяце ничего из списка не цветёт</li>";
+    }
+
+    fetch("data/pollen.json")
+      .then(r => r.json())
+      .then(d => {
+        data = d;
+        d.cities.forEach(c => citySel.add(new Option(c.name, c.name)));
+        render();
+      });
+
+    citySel.onchange = render;
+    monthSel.onchange = render;
+  </script>
 </body>
 </html>
