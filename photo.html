@@ -9,8 +9,10 @@
   <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
   <h1>Анализ фото растения</h1>
 
-  <h3>Мои аллергии</h3>
-  <div id="allergies">Загрузка списка растений...</div>
+  <details>
+    <summary><b>Мои аллергии</b> <span id="count"></span></summary>
+    <div id="allergies" style="margin-top:8px">Загрузка списка растений...</div>
+  </details>
 
   <h3>Фото растения</h3>
   <input type="file" id="file" accept="image/*"><br>
@@ -35,6 +37,11 @@
         .filter(b => b.checked).map(b => b.value);
     }
 
+    function updateCount() {
+      const n = selected().length;
+      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "";
+    }
+
     fetch("data/pollen.json")
       .then(r => r.json())
       .then(d => {
@@ -54,12 +61,14 @@
           cb.checked = saved.includes(p.name);
           cb.onchange = () => {
             try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
+            updateCount();
           };
           label.appendChild(cb);
           label.appendChild(document.createTextNode(" " + p.name));
           box.appendChild(label);
           box.appendChild(document.createElement("br"));
         });
+        updateCount();
       })
       .catch(() => { box.textContent = "Не удалось загрузить список растений."; });
 
