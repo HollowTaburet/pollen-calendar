@@ -1,23 +1,125 @@
+:root {
+  --green-900: #14532d;
+  --green-700: #15803d;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+  --lime: #84cc16;
+  --text: #1f2937;
+}
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: Arial, sans-serif;
-  max-width: 800px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  max-width: 820px;
   margin: 0 auto;
   padding: 16px;
-  color: #1f2937;
+  color: var(--text);
+  background: var(--green-50);
+  line-height: 1.5;
 }
+
+/* Меню */
 nav {
-  background: #0d9488;
-  padding: 10px;
-  border-radius: 8px;
-  margin-bottom: 16px;
+  background: linear-gradient(90deg, var(--green-900), var(--green-700));
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
 }
-nav a { color: white; margin-right: 12px; text-decoration: none; }
-h1 { color: #0f766e; }
-button {
-  background: #0d9488;
-  color: white;
-  border: none;
-  padding: 8px 16px;
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-right: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+nav a:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* Заголовок и плашка "Биотехнология" */
+h1 {
+  color: var(--green-900);
+  margin-bottom: 8px;
+}
+h1::after {
+  content: "🧬 Проект по биотехнологии";
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--green-900);
+  background: var(--green-100);
+  border-left: 4px solid var(--lime);
   border-radius: 6px;
+}
+h2, h3 { color: var(--green-700); }
+
+/* Поля и кнопки */
+select {
+  padding: 6px 10px;
+  border: 1px solid var(--green-500);
+  border-radius: 8px;
+  background: #fff;
+  margin: 0 12px 8px 4px;
+}
+button {
+  background: var(--green-700);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
   cursor: pointer;
+}
+button:hover { background: var(--green-900); }
+input[type="file"] { margin: 8px 0; }
+
+/* Результат: карточки */
+#result {
+  list-style: none;
+  padding: 0;
+}
+#result li {
+  background: #fff;
+  border-left: 5px solid var(--green-500);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Выдвижной список */
+details {
+  background: #fff;
+  border: 1px solid var(--green-500);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--green-900);
+}
+
+/* Фото и карта */
+img { border-radius: 10px; }
+#map {
+  border-radius: 12px;
+  border: 2px solid var(--green-500);
+}
+
+small { color: #4b5563; }
+
+/* Подпись внизу каждой страницы */
+body::after {
+  content: "Студенческий проект по биотехнологии. Данные ориентировочные, не медицинская рекомендация.";
+  display: block;
+  margin-top: 32px;
+  padding-top: 12px;
+  border-top: 2px solid var(--green-100);
+  font-size: 0.8rem;
+  color: #4b5563;
 }
