@@ -12,15 +12,11 @@
   <h1>Карта цветения</h1>
   <label>Месяц: <select id="month"></select></label>
   <div id="map" style="height:500px; margin-top:10px"></div>
-  <p><small>Данные примерные, не медицинская рекомендация.</small></p>
+  <p><small>Сроки ориентировочные и общие для Казахстана. Не медицинская рекомендация.</small></p>
 
   <script>
     const months = ["Январь","Февраль","Март","Апрель","Май","Июнь",
       "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-    const coords = {
-      "Алматы": [43.238, 76.945],
-      "Астана": [51.169, 71.449]
-    };
     const monthSel = document.getElementById("month");
     months.forEach((m, i) => monthSel.add(new Option(m, i + 1)));
     monthSel.value = new Date().getMonth() + 1;
@@ -36,11 +32,13 @@
       layer.clearLayers();
       const m = Number(monthSel.value);
       data.cities.forEach(c => {
-        if (!coords[c.name]) return;
+        if (c.lat === undefined) return;
         const list = c.plants.filter(p => m >= p.start && m <= p.end);
-        const names = list.length ? list.map(p => p.name).join(", ") : "ничего из списка";
-        L.marker(coords[c.name]).addTo(layer)
-          .bindPopup("<b>" + c.name + "</b><br>Цветёт: " + names);
+        const names = list.length
+          ? list.map(p => p.name + " (" + p.allergenicity.toLowerCase() + ")").join("<br>")
+          : "ничего из списка";
+        L.marker([c.lat, c.lon]).addTo(layer)
+          .bindPopup("<b>" + c.name + "</b><br>Цветёт:<br>" + names);
       });
     }
 
