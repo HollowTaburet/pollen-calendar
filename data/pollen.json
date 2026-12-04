@@ -1,19 +1,3455 @@
 {
-  "cities": [
+ "note": "Сроки цветения общие для Казахстана (по таблице). Региональные сдвиги пока не учтены. check=true: растение включено в город по общему описанию распространения, нужно уточнить.",
+ "cities": [
+  {
+   "name": "Астана",
+   "lat": 51.169,
+   "lon": 71.449,
+   "plants": [
     {
-      "name": "Алматы",
-      "plants": [
-        {"name": "Берёза", "start": 4, "end": 5, "source": "ЧЕРНОВИК, проверить"},
-        {"name": "Полынь", "start": 8, "end": 9, "source": "ЧЕРНОВИК, проверить"},
-        {"name": "Амброзия", "start": 8, "end": 9, "source": "ЧЕРНОВИК, проверить"}
-      ]
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
     },
     {
-      "name": "Астана",
-      "plants": [
-        {"name": "Берёза", "start": 5, "end": 5, "source": "ЧЕРНОВИК, проверить"},
-        {"name": "Полынь", "start": 8, "end": 9, "source": "ЧЕРНОВИК, проверить"}
-      ]
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
     }
-  ]
+   ]
+  },
+  {
+   "name": "Алматы",
+   "lat": 43.238,
+   "lon": 76.945,
+   "plants": [
+    {
+     "name": "Ольха",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      5,
+      14,
+      15,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лещина",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      6,
+      13,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": false,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Конопля (дикорастущая)",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      4,
+      19,
+      20
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Циклахена",
+     "start": 8,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      2,
+      16,
+      17,
+      18
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Амброзия",
+     "start": 8,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      9,
+      10,
+      11
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Шымкент",
+   "lat": 42.315,
+   "lon": 69.587,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Кокшетау",
+   "lat": 53.284,
+   "lon": 69.378,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Костанай",
+   "lat": 53.214,
+   "lon": 63.631,
+   "plants": [
+    {
+     "name": "Ольха",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      5,
+      14,
+      15,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Петропавловск",
+   "lat": 54.875,
+   "lon": 69.163,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Павлодар",
+   "lat": 52.287,
+   "lon": 76.967,
+   "plants": [
+    {
+     "name": "Ольха",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      5,
+      14,
+      15,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Конопля (дикорастущая)",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная",
+     "check": false,
+     "sources": [
+      3,
+      4,
+      19,
+      20
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Усть-Каменогорск",
+   "lat": 49.948,
+   "lon": 82.628,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Циклахена",
+     "start": 8,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      16,
+      17,
+      18
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Семей",
+   "lat": 50.411,
+   "lon": 80.228,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Сосна",
+     "start": 5,
+     "end": 6,
+     "allergenicity": "Низкая",
+     "check": true,
+     "sources": [
+      22,
+      23
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Караганда",
+   "lat": 49.806,
+   "lon": 73.085,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Циклахена",
+     "start": 8,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      16,
+      17,
+      18
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Талдыкорган",
+   "lat": 45.017,
+   "lon": 78.373,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Амброзия",
+     "start": 8,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      9,
+      10,
+      11
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Тараз",
+   "lat": 42.9,
+   "lon": 71.378,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Конопля (дикорастущая)",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная",
+     "check": false,
+     "sources": [
+      3,
+      4,
+      19,
+      20
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Кызылорда",
+   "lat": 44.852,
+   "lon": 65.509,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Туркестан",
+   "lat": 43.297,
+   "lon": 68.252,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Актобе",
+   "lat": 50.283,
+   "lon": 57.167,
+   "plants": [
+    {
+     "name": "Ольха",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      5,
+      14,
+      15,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Циклахена",
+     "start": 8,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      16,
+      17,
+      18
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Уральск",
+   "lat": 51.233,
+   "lon": 51.367,
+   "plants": [
+    {
+     "name": "Лещина",
+     "start": 3,
+     "end": 4,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      4,
+      6,
+      13,
+      21,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Берёза",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      4,
+      12
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Амброзия",
+     "start": 8,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": true,
+     "sources": [
+      1,
+      9,
+      10,
+      11
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Атырау",
+   "lat": 47.117,
+   "lon": 51.883,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  },
+  {
+   "name": "Актау",
+   "lat": 43.65,
+   "lon": 51.15,
+   "plants": [
+    {
+     "name": "Вяз",
+     "start": 3,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Тополь",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": false,
+     "sources": [
+      2,
+      5,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ива",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Низкая–умеренная",
+     "check": true,
+     "sources": [
+      3
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Клён",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      2,
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Ясень",
+     "start": 4,
+     "end": 5,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      6,
+      7
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Типчак",
+     "start": 5,
+     "end": 7,
+     "allergenicity": "Умеренная–высокая",
+     "check": true,
+     "sources": [
+      3,
+      24
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Злаковые травы",
+     "start": 6,
+     "end": 7,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Подорожник",
+     "start": 6,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Крапива",
+     "start": 7,
+     "end": 8,
+     "allergenicity": "Умеренная",
+     "check": true,
+     "sources": [
+      3,
+      25
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Лебеда / марь",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Солянки",
+     "start": 7,
+     "end": 9,
+     "allergenicity": "Умеренная–высокая",
+     "check": false,
+     "sources": [
+      1
+     ],
+     "source": "Таблица аллергенных растений РК"
+    },
+    {
+     "name": "Полынь",
+     "start": 7,
+     "end": 10,
+     "allergenicity": "Высокая",
+     "check": false,
+     "sources": [
+      1,
+      2,
+      3,
+      4,
+      8
+     ],
+     "source": "Таблица аллергенных растений РК"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "n": 1,
+   "title": "Минздрав РК (ответ на запрос Informburo.kz, 01.10.2026)",
+   "url": "https://informburo.kz/novosti/allergiki-v-almaty-budut-stradat-do-pozdnei-oseni-pocemu-ambroziia-i-polyn-stali-cvesti-dolse"
+  },
+  {
+   "n": 2,
+   "title": "Zakon.kz, 19.05.2026 – проф. Ж. Испаева (КазНМУ)",
+   "url": "https://www.zakon.kz/stati/6518410-topolinyy-pukh-atakuet-pochemu-on-zapuskaet-vsplesk-allergicheskikh-reaktsiy.html"
+  },
+  {
+   "n": 3,
+   "title": "Informburo.kz, 29.07.2025 – Е. Ковзель (главный внештатный аллерголог-иммунолог МЗ РК)",
+   "url": "https://informburo.kz/stati/ot-allergii-do-astmy-samyi-opasnyi-period-dlia-allergikov-nacalsia-v-kazaxstane"
+  },
+  {
+   "n": 4,
+   "title": "Informburo.kz, интервью – Г. Абдикадирова (к.м.н., аллерголог)",
+   "url": "https://informburo.kz/interview/sezonnaya-allergiya-nuzno-li-lecit-i-kak-oblegcit-sostoyanie-rekomendacii-vraca"
+  },
+  {
+   "n": 5,
+   "title": "Tengrinews.kz – А. Батырбаева (Республиканский аллергологический центр)",
+   "url": "https://tengrinews.kz/tengri-health/ne-prosto-sezonnaya-problema-almatyi-rastt-chislo-allergiy-597528/amp/"
+  },
+  {
+   "n": 6,
+   "title": "Kazinform – «Вдыхаем риск: почему в Алматы все больше аллергиков»",
+   "url": "https://www.inform.kz/ru/vdihaem-risk-pochemu-v-almati-vse-bolshe-allergikov-16f055"
+  },
+  {
+   "n": 7,
+   "title": "Zakon.kz, 01.04.2026 – «Чих, слезы и насморк: как справиться с аллергией весной»",
+   "url": "https://www.zakon.kz/stati/6513032-chikh-slezy-i-nasmork-kak-spravitsya-s-allergiey-vesnoy.html"
+  },
+  {
+   "n": 8,
+   "title": "Informburo.kz, сентябрь 2026 – К. Табынов (KazNARU)",
+   "url": "https://informburo.kz/novosti/pocemu-allergikam-v-almaty-seicas-osobenno-tiazelo-obieiasnil-ucenyi"
+  },
+  {
+   "n": 9,
+   "title": "Хуснитдинова М.А. и др. // Experimental Biology (КазНУ), 2026, №2(107)",
+   "url": "https://bb.kaznu.kz/index.php/biology/article/download/2642/1795/7213"
+  },
+  {
+   "n": 10,
+   "title": "gov.kz – «Амброзия многолетняя» (район Бәйтерек, ЗКО)",
+   "url": "https://www.gov.kz/memleket/entities/bko-baiterek/press/article/details/124362"
+  },
+  {
+   "n": 11,
+   "title": "Приказ Министра сельского хозяйства РК от 30.01.2020 № 26",
+   "url": "https://faolex.fao.org/docs/pdf/kaz195407.pdf"
+  },
+  {
+   "n": 12,
+   "title": "Крекова Я.А., Залесов С.В. // Природообустройство, 2026, 19(1):134–140",
+   "url": "https://elib.timacad.ru/dl/full/gmgup-16-2026-1.pdf/download"
+  },
+  {
+   "n": 13,
+   "title": "Kushnarenko S.V. et al. // Biology (MDPI), 2025, 14(11):1472",
+   "url": "https://www.mdpi.com/2079-7737/14/11/1472"
+  },
+  {
+   "n": 14,
+   "title": "Nurtaza A. et al. // Plants, 2024, 13(21):3032",
+   "url": "https://doaj.org/article/d3cbd207763f49ecb26db4ea78f27e24"
+  },
+  {
+   "n": 15,
+   "title": "Bazargaliyeva A. et al., 2024 (Alnus glutinosa, Актюбинская обл.)",
+   "url": "https://agris.fao.org/search/en/records/6759aeb10ce2cede71ca759d"
+  },
+  {
+   "n": 16,
+   "title": "Experimental Biology (КазНУ) – новая находка Cyclachaena xanthiifolia в Актюбинской обл.",
+   "url": "https://bb.kaznu.kz/index.php/biology/article/download/1947/1669/5804"
+  },
+  {
+   "n": 17,
+   "title": "Plantarium – записи Cyclachaena xanthiifolia (Караганда, Усть-Каменогорск, Алматинская обл.)",
+   "url": "https://www.plantarium.ru/lang/en/page/image/id/638691.html"
+  },
+  {
+   "n": 18,
+   "title": "Zakon.kz, 2019 – «Губительный сорняк из США захватил казахские земли»",
+   "url": "https://www.zakon.kz/redaktsiia-zakonkz/4984001-gubitelnyy-sornyak-iz-ssha-zahvatil.html"
+  },
+  {
+   "n": 19,
+   "title": "BES.media / Интерфакс-Казахстан – карта дикорастущей конопли",
+   "url": "https://bes.media/news/aerograficheskaya-syomka-viyavila-sokrashenie-ploshadi-dikorastushey-konopli-vdvoe-na-yuge-kazahstana-f916e2/"
+  },
+  {
+   "n": 20,
+   "title": "Zakon.kz – дикорастущая конопля (Павлодарская обл.)",
+   "url": "https://www.zakon.kz/proisshestviia/6525258-dikorastushchaya-konoplya-obernulas-nakazaniem-dlya-kazakhstantsev.html"
+  },
+  {
+   "n": 21,
+   "title": "Informburo.kz – Яндекс запустил карту пыльцы для аллергиков в Казахстане",
+   "url": "https://informburo.kz/novosti/yandeks-zapustil-kartu-pylcy-dlya-allergikov-v-kazahstane.html"
+  },
+  {
+   "n": 22,
+   "title": "NC State University – Pine Tree Pollen Unlikely to Cause Spring Allergies",
+   "url": "https://cnr.ncsu.edu/news/?p=41645"
+  },
+  {
+   "n": 23,
+   "title": "Freedom Travel (freedom-travel.kz) – календарь цветения",
+   "url": "https://freedom-travel.kz/media/advice/kuda-uehat-ot-allergii/"
+  },
+  {
+   "n": 24,
+   "title": "AAFA – Pollen Allergy",
+   "url": "https://aafa.org/allergies/types-of-allergies/pollen-allergy/"
+  },
+  {
+   "n": 25,
+   "title": "University of Worcester – Allergenic pollen types (NPARU)",
+   "url": "https://www.worcester.ac.uk/about/academic-schools/school-of-science-and-the-environment/science-and-the-environment-research/national-pollen-and-aerobiology-research-unit/allergenic-pollen-types.aspx"
+  },
+  {
+   "n": 26,
+   "title": "Botanical Briefs: Tulipalin A // Cutis, 2022, 110(3):145–149",
+   "url": "https://mdedge.com/cutis/article/257601/contact-dermatitis/botanical-briefs-tulipalin"
+  }
+ ]
 }
