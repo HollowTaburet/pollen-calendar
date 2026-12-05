@@ -6,60 +6,66 @@
   <title>Пыльцевой календарь Казахстана</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
-    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dcfce7; vertical-align: top; }
-    th { background: #dcfce7; }
-    .badge { display: inline-block; padding: 2px 10px; border-radius: 12px; color: #fff; font-size: 0.85rem; white-space: nowrap; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .row select { margin: 0; }
+    .row details { flex: 1 1 260px; margin: 0; padding: 6px 12px; }
+    #allergies { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; margin-top: 8px; }
+    #high { padding: 10px 14px; border-radius: 10px; font-weight: 600; margin-bottom: 12px; }
+    #high.bad { background: #fee2e2; color: #991b1b; }
+    #high.ok { background: #dcfce7; color: #14532d; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { padding: 6px 12px; font-size: 0.9rem; border-radius: 16px; color: #fff; }
+    .chip.on { box-shadow: 0 0 0 3px #14532d; }
     .r0 { background: #9ca3af; }
     .r1 { background: #65a30d; }
-    .r2 { background: #84cc16; color: #1f2937; }
-    .r3 { background: #eab308; color: #1f2937; }
+    .r2 { background: #84cc16; }
+    .r3 { background: #eab308; }
     .r4 { background: #f97316; }
     .r5 { background: #dc2626; }
-    #high { font-weight: 600; }
+    .chip.r2, .chip.r3 { color: #1f2937; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 10px 0; font-size: 0.8rem; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    #detail { background: #fff; border-left: 5px solid #22c55e; border-radius: 8px; padding: 10px 14px; margin-top: 8px; }
+    #detail div { padding: 2px 0; }
   </style>
 </head>
 <body>
   <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
 
   <h1>Пыльцевой календарь Казахстана</h1>
-  <p>Что и когда цветёт в вашем городе. Данные ориентировочные.</p>
 
-  <label>Месяц: <select id="month"></select></label>
-
-  <details>
-    <summary><b>Мои аллергии</b> <span id="count"></span></summary>
-    <div id="allergies" style="margin-top:8px">Загрузка списка растений...</div>
-  </details>
-
-  <h2>Где риск высокий</h2>
-  <p id="high"></p>
-  <p id="hint"></p>
-  <div style="overflow-x:auto">
-    <table>
-      <thead><tr><th>Город</th><th>Риск</th><th>Что цветёт</th></tr></thead>
-      <tbody id="risk"></tbody>
-    </table>
+  <div class="row">
+    <select id="month" aria-label="Месяц"></select>
+    <details>
+      <summary><b>Мои аллергии</b> <span id="count"></span></summary>
+      <div id="allergies">Загрузка...</div>
+    </details>
   </div>
-  <p><small>* уточняется по источникам. Сроки общие для Казахстана, региональные сдвиги пока не учтены.</small></p>
 
-  <h2>Что цветёт в городе</h2>
-  <label>Город: <select id="city"></select></label>
-  <ul id="result"></ul>
+  <div id="high"></div>
+
+  <div class="chips" id="chips"></div>
+  <div class="legend">
+    <span><i class="r0"></i>нет</span>
+    <span><i class="r1"></i>низкий</span>
+    <span><i class="r3"></i>умеренный</span>
+    <span><i class="r4"></i>умеренно-высокий</span>
+    <span><i class="r5"></i>высокий</span>
+  </div>
+  <div id="detail" style="display:none"></div>
+
+  <p><small>Нажми на город, чтобы увидеть растения. * уточняется. Сроки общие для Казахстана.</small></p>
 
   <script>
     const months = ["Январь","Февраль","Март","Апрель","Май","Июнь",
       "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
-    const labels = ["Нет","Низкий","Низкий–умеренный","Умеренный","Умеренно-высокий","Высокий"];
 
     const monthSel = document.getElementById("month");
-    const citySel = document.getElementById("city");
     const box = document.getElementById("allergies");
-    const riskBody = document.getElementById("risk");
+    const chips = document.getElementById("chips");
     const high = document.getElementById("high");
-    const hint = document.getElementById("hint");
-    const result = document.getElementById("result");
-    let data;
+    const detail = document.getElementById("detail");
+    let data, current = "";
 
     months.forEach((m, i) => monthSel.add(new Option(m, i + 1)));
     monthSel.value = new Date().getMonth() + 1;
@@ -85,78 +91,72 @@
 
     function updateCount() {
       const n = selected().length;
-      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "";
+      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "(все растения)";
     }
 
     function renderRisk() {
       const m = Number(monthSel.value);
       const sel = selected();
       const useAll = sel.length === 0;
-      hint.textContent = useAll
-        ? "Аллергии не выбраны: риск считается по всем растениям."
-        : "Учтены только выбранные аллергии.";
 
       const rows = data.cities.map(c => {
-        const active = c.plants.filter(p =>
-          m >= p.start && m <= p.end && (useAll || sel.indexOf(p.name) >= 0));
         let sc = 0;
-        active.forEach(p => { sc = Math.max(sc, score(p.allergenicity)); });
-        return { name: c.name, sc: sc, active: active };
+        c.plants.forEach(p => {
+          if (m >= p.start && m <= p.end && (useAll || sel.indexOf(p.name) >= 0)) {
+            sc = Math.max(sc, score(p.allergenicity));
+          }
+        });
+        return { name: c.name, sc: sc };
       });
       rows.sort((a, b) => b.sc - a.sc || a.name.localeCompare(b.name));
 
-      riskBody.textContent = "";
+      chips.textContent = "";
       rows.forEach(r => {
-        const tr = document.createElement("tr");
-        const td1 = document.createElement("td");
-        td1.textContent = r.name;
-        const td2 = document.createElement("td");
-        const badge = document.createElement("span");
-        badge.className = "badge r" + r.sc;
-        badge.textContent = labels[r.sc];
-        td2.appendChild(badge);
-        const td3 = document.createElement("td");
-        td3.textContent = r.active.length
-          ? r.active.map(p => p.name + (p.check ? "*" : "")).join(", ")
-          : "—";
-        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
-        riskBody.appendChild(tr);
+        const b = document.createElement("button");
+        b.className = "chip r" + r.sc + (r.name === current ? " on" : "");
+        b.textContent = r.name;
+        b.onclick = () => { current = r.name; render(); };
+        chips.appendChild(b);
       });
 
       const top = rows.filter(r => r.sc === 5).map(r => r.name);
+      high.className = top.length ? "bad" : "ok";
       high.textContent = top.length
-        ? "Высокий риск в " + months[m - 1].toLowerCase() + ": " + top.join(", ")
-        : "В выбранном месяце высокого риска нет.";
+        ? "Высокий риск: " + top.join(", ")
+        : "Высокого риска нет";
     }
 
-    function renderCity() {
-      const city = data.cities.find(c => c.name === citySel.value);
+    function renderDetail() {
+      if (!current) { detail.style.display = "none"; return; }
+      const city = data.cities.find(c => c.name === current);
       const m = Number(monthSel.value);
       const sel = selected();
       const list = city.plants.filter(p => m >= p.start && m <= p.end);
-      result.textContent = "";
+      detail.style.display = "block";
+      detail.textContent = "";
+      const h = document.createElement("b");
+      h.textContent = city.name + ", " + months[m - 1].toLowerCase();
+      detail.appendChild(h);
       if (!list.length) {
-        const li = document.createElement("li");
-        li.textContent = "В этом месяце ничего из списка не цветёт";
-        result.appendChild(li);
+        const d = document.createElement("div");
+        d.textContent = "Ничего из списка не цветёт";
+        detail.appendChild(d);
         return;
       }
       list.forEach(p => {
-        const li = document.createElement("li");
-        li.textContent = p.name + " — аллергенность: " + p.allergenicity.toLowerCase()
-          + (sel.indexOf(p.name) >= 0 ? " ⚠ моя аллергия" : "");
-        result.appendChild(li);
+        const d = document.createElement("div");
+        d.textContent = p.name + (p.check ? "*" : "") + " · " + p.allergenicity.toLowerCase()
+          + (sel.indexOf(p.name) >= 0 ? " ⚠" : "");
+        detail.appendChild(d);
       });
     }
 
-    function renderAll() { renderRisk(); renderCity(); }
+    function render() { renderRisk(); renderDetail(); }
 
     fetch("data/pollen.json")
       .then(r => r.json())
       .then(d => {
         data = d;
-        d.cities.forEach(c => citySel.add(new Option(c.name, c.name)));
-
         const seen = {};
         const list = [];
         d.cities.forEach(c => c.plants.forEach(p => {
@@ -174,20 +174,18 @@
           cb.onchange = () => {
             try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
             updateCount();
-            renderAll();
+            render();
           };
           label.appendChild(cb);
           label.appendChild(document.createTextNode(" " + p.name));
           box.appendChild(label);
-          box.appendChild(document.createElement("br"));
         });
         updateCount();
-        renderAll();
+        render();
       })
       .catch(() => { box.textContent = "Не удалось загрузить данные."; });
 
-    monthSel.onchange = renderAll;
-    citySel.onchange = renderCity;
+    monthSel.onchange = render;
   </script>
 </body>
 </html>
