@@ -1,19 +1,16 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анализ фото растения</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
   <h1>Анализ фото растения</h1>
 
-  <details>
-    <summary><b>Мои аллергии</b> <span id="count"></span></summary>
-    <div id="allergies" style="margin-top:8px">Загрузка списка растений...</div>
-  </details>
+  <p><b>Мои аллергии:</b> <span id="mine"></span> (<a href="index.html">изменить в календаре</a>)</p>
 
   <h3>Фото растения</h3>
   <input type="file" id="file" accept="image/*"><br>
@@ -22,56 +19,17 @@
   <p id="out"></p>
 
   <p><small>Фото остаётся только в твоём браузере и никуда не отправляется.
-  Выбранные аллергии хранятся только в этом браузере. Это не медицинская рекомендация.</small></p>
+  Аллергии хранятся только в этом браузере. Это не медицинская рекомендация.</small></p>
 
   <script>
-    const box = document.getElementById("allergies");
     const file = document.getElementById("file");
     const preview = document.getElementById("preview");
     const out = document.getElementById("out");
+    const mine = document.getElementById("mine");
 
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem("allergies") || "[]"); } catch (e) {}
-
-    function selected() {
-      return Array.from(document.querySelectorAll(".allergy"))
-        .filter(b => b.checked).map(b => b.value);
-    }
-
-    function updateCount() {
-      const n = selected().length;
-      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "";
-    }
-
-    fetch("data/pollen.json")
-      .then(r => r.json())
-      .then(d => {
-        const seen = {};
-        const list = [];
-        d.cities.forEach(c => c.plants.forEach(p => {
-          if (!seen[p.name]) { seen[p.name] = 1; list.push(p); }
-        }));
-        list.sort((a, b) => a.start - b.start);
-        box.textContent = "";
-        list.forEach(p => {
-          const label = document.createElement("label");
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.className = "allergy";
-          cb.value = p.name;
-          cb.checked = saved.includes(p.name);
-          cb.onchange = () => {
-            try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
-            updateCount();
-          };
-          label.appendChild(cb);
-          label.appendChild(document.createTextNode(" " + p.name));
-          box.appendChild(label);
-          box.appendChild(document.createElement("br"));
-        });
-        updateCount();
-      })
-      .catch(() => { box.textContent = "Не удалось загрузить список растений."; });
+    mine.textContent = saved.length ? saved.join(", ") : "не выбраны";
 
     file.onchange = () => {
       const f = file.files[0];
@@ -82,9 +40,8 @@
 
     document.getElementById("go").onclick = () => {
       if (!file.files[0]) { out.textContent = "Сначала выбери фото."; return; }
-      const a = selected();
       out.textContent = "ИИ пока не подключён. Здесь появится название растения и "
-        + "сравнение с твоими аллергиями: " + (a.length ? a.join(", ") : "не выбраны") + ".";
+        + "сравнение с твоими аллергиями: " + (saved.length ? saved.join(", ") : "не выбраны") + ".";
     };
   </script>
 </body>
