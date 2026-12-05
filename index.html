@@ -13,6 +13,11 @@
     #high { padding: 10px 14px; border-radius: 10px; font-weight: 600; margin-bottom: 12px; }
     #high.bad { background: #fee2e2; color: #991b1b; }
     #high.ok { background: #dcfce7; color: #14532d; }
+    #high.none { background: #f3f4f6; color: #374151; }
+    .tools { display: flex; gap: 8px; margin-top: 8px; }
+    .mini { padding: 4px 12px; font-size: 0.85rem; border-radius: 14px; }
+    .mini.ghost { background: #fff; color: #15803d; border: 1px solid #15803d; }
+    .mini.ghost:hover { background: #dcfce7; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { padding: 6px 12px; font-size: 0.9rem; border-radius: 16px; color: #fff; }
     .chip.on { box-shadow: 0 0 0 3px #14532d; }
@@ -38,6 +43,10 @@
     <select id="month" aria-label="Месяц"></select>
     <details>
       <summary><b>Мои аллергии</b> <span id="count"></span></summary>
+      <div class="tools">
+        <button type="button" class="mini" id="selAll">Выбрать все</button>
+        <button type="button" class="mini ghost" id="selNone">Снять все</button>
+      </div>
       <div id="allergies">Загрузка...</div>
     </details>
   </div>
@@ -89,20 +98,30 @@
         .filter(b => b.checked).map(b => b.value);
     }
 
+    function save() {
+      try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
+    }
+
+    function setAll(v) {
+      document.querySelectorAll(".allergy").forEach(b => { b.checked = v; });
+      save();
+      updateCount();
+      render();
+    }
+
     function updateCount() {
       const n = selected().length;
-      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "(все растения)";
+      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "(не выбрано)";
     }
 
     function renderRisk() {
       const m = Number(monthSel.value);
       const sel = selected();
-      const useAll = sel.length === 0;
 
       const rows = data.cities.map(c => {
         let sc = 0;
         c.plants.forEach(p => {
-          if (m >= p.start && m <= p.end && (useAll || sel.indexOf(p.name) >= 0)) {
+          if (m >= p.start && m <= p.end && sel.indexOf(p.name) >= 0) {
             sc = Math.max(sc, score(p.allergenicity));
           }
         });
@@ -120,6 +139,11 @@
       });
 
       const top = rows.filter(r => r.sc === 5).map(r => r.name);
+      if (sel.length === 0) {
+        high.className = "none";
+        high.textContent = "Выбери свои аллергии, чтобы увидеть риск";
+        return;
+      }
       high.className = top.length ? "bad" : "ok";
       high.textContent = top.length
         ? "Высокий риск: " + top.join(", ")
@@ -172,7 +196,7 @@
           cb.value = p.name;
           cb.checked = saved.indexOf(p.name) >= 0;
           cb.onchange = () => {
-            try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
+            save();
             updateCount();
             render();
           };
@@ -186,6 +210,8 @@
       .catch(() => { box.textContent = "Не удалось загрузить данные."; });
 
     monthSel.onchange = render;
+    document.getElementById("selAll").onclick = () => setAll(true);
+    document.getElementById("selNone").onclick = () => setAll(false);
   </script>
 </body>
 </html>
