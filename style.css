@@ -195,7 +195,7 @@ small { color: #4b5563; }
  
 /* ---------- Подпись ---------- */
 body::after {
-  content: "🧬 Студенческий проект по биотехнологии. Данные ориентировочные, не медицинская рекомендация. Feedback: TG @Hollow_Taburet";
+  content: "🧬 Студенческий проект по биотехнологии. Данные ориентировочные, не медицинская рекомендация." <br> "Feedback: TG @Hollow_Taburet";
   display: block;
   margin-top: 36px;
   padding: 14px 18px;
