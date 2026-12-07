@@ -1,26 +1,38 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Карта цветения</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body>
-  <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
-  <h1>Карта цветения</h1>
-  <label>Месяц: <select id="month"></select></label>
-  <div id="map" style="height:500px; margin-top:10px"></div>
-  <p><small>Сроки ориентировочные и общие для Казахстана. Не медицинская рекомендация.</small></p>
+<body data-page="map">
+  <nav>
+    <a href="index.html" data-i18n="nav_calendar">Календарь</a>
+    <a href="photo.html" data-i18n="nav_photo">Фото</a>
+    <a href="map.html" data-i18n="nav_map">Карта</a>
+  </nav>
 
+  <h1 data-i18n="h1_map">Карта цветения</h1>
+
+  <label><span data-i18n="month_label">Месяц:</span> <select id="month"></select></label>
+  <div id="map" style="height:500px; margin-top:10px"></div>
+  <p><small data-i18n="map_note"></small></p>
+
+  <script src="i18n.js"></script>
   <script>
-    const months = ["Январь","Февраль","Март","Апрель","Май","Июнь",
-      "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+    const t = I18N.t;
     const monthSel = document.getElementById("month");
-    months.forEach((m, i) => monthSel.add(new Option(m, i + 1)));
-    monthSel.value = new Date().getMonth() + 1;
+
+    function buildMonths() {
+      const cur = monthSel.value || String(new Date().getMonth() + 1);
+      monthSel.textContent = "";
+      I18N.months().forEach((m, i) => monthSel.add(new Option(m, i + 1)));
+      monthSel.value = cur;
+    }
+    buildMonths();
 
     const map = L.map("map").setView([48.0, 67.0], 5);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -30,21 +42,23 @@
     let data;
 
     function render() {
+      if (!data) return;
       layer.clearLayers();
       const m = Number(monthSel.value);
       data.cities.forEach(c => {
         if (c.lat === undefined) return;
         const list = c.plants.filter(p => m >= p.start && m <= p.end);
         const names = list.length
-          ? list.map(p => p.name + " (" + p.allergenicity.toLowerCase() + ")").join("<br>")
-          : "ничего из списка";
+          ? list.map(p => I18N.plant(p.name) + " (" + I18N.allerg(p.allergenicity) + ")").join("<br>")
+          : t("map_none");
         L.marker([c.lat, c.lon]).addTo(layer)
-          .bindPopup("<b>" + c.name + "</b><br>Цветёт:<br>" + names);
+          .bindPopup("<b>" + I18N.city(c.name) + "</b><br>" + t("map_blooms") + "<br>" + names);
       });
     }
 
     fetch("data/pollen.json").then(r => r.json()).then(d => { data = d; render(); });
     monthSel.onchange = render;
+    window.onLangChange = () => { buildMonths(); render(); };
   </script>
 </body>
 </html>
