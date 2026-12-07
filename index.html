@@ -34,20 +34,24 @@
     #detail div { padding: 2px 0; }
   </style>
 </head>
-<body>
-  <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
+<body data-page="index">
+  <nav>
+    <a href="index.html" data-i18n="nav_calendar">Календарь</a>
+    <a href="photo.html" data-i18n="nav_photo">Фото</a>
+    <a href="map.html" data-i18n="nav_map">Карта</a>
+  </nav>
 
-  <h1>Пыльцевой календарь Казахстана</h1>
+  <h1 data-i18n="h1_index">Пыльцевой календарь Казахстана</h1>
 
   <div class="row">
-    <select id="month" aria-label="Месяц"></select>
+    <select id="month" aria-label="Month"></select>
     <details>
-      <summary><b>Мои аллергии</b> <span id="count"></span></summary>
+      <summary><b data-i18n="my_allergies">Мои аллергии</b> <span id="count"></span></summary>
       <div class="tools">
-        <button type="button" class="mini" id="selAll">Выбрать все</button>
-        <button type="button" class="mini ghost" id="selNone">Снять все</button>
+        <button type="button" class="mini" id="selAll" data-i18n="select_all">Выбрать все</button>
+        <button type="button" class="mini ghost" id="selNone" data-i18n="clear_all">Снять все</button>
       </div>
-      <div id="allergies">Загрузка...</div>
+      <div id="allergies"></div>
     </details>
   </div>
 
@@ -55,42 +59,35 @@
 
   <div class="chips" id="chips"></div>
   <div class="legend">
-    <span><i class="r0"></i>нет</span>
-    <span><i class="r1"></i>низкий</span>
-    <span><i class="r3"></i>умеренный</span>
-    <span><i class="r4"></i>умеренно-высокий</span>
-    <span><i class="r5"></i>высокий</span>
+    <span><i class="r0"></i><span data-i18n="lg_none">нет</span></span>
+    <span><i class="r1"></i><span data-i18n="lg_low">низкий</span></span>
+    <span><i class="r3"></i><span data-i18n="lg_mid">умеренный</span></span>
+    <span><i class="r4"></i><span data-i18n="lg_midhigh">умеренно-высокий</span></span>
+    <span><i class="r5"></i><span data-i18n="lg_high">высокий</span></span>
   </div>
   <div id="detail" style="display:none"></div>
 
-  <p><small>Нажми на город, чтобы увидеть растения. * уточняется. Сроки общие для Казахстана.</small></p>
+  <p><small data-i18n="hint_index"></small></p>
 
+  <script src="i18n.js"></script>
   <script>
-    const months = ["Январь","Февраль","Март","Апрель","Май","Июнь",
-      "Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+    const t = I18N.t;
 
     const monthSel = document.getElementById("month");
     const box = document.getElementById("allergies");
     const chips = document.getElementById("chips");
     const high = document.getElementById("high");
     const detail = document.getElementById("detail");
-    let data, current = "";
-
-    months.forEach((m, i) => monthSel.add(new Option(m, i + 1)));
-    monthSel.value = new Date().getMonth() + 1;
+    let data, plantsList = [], current = "";
 
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem("allergies") || "[]"); } catch (e) {}
 
-    function score(a) {
-      const t = a.toLowerCase();
-      const hi = t.indexOf("высок") >= 0, mid = t.indexOf("умерен") >= 0, lo = t.indexOf("низк") >= 0;
-      if (hi && mid) return 4;
-      if (hi) return 5;
-      if (lo && mid) return 2;
-      if (mid) return 3;
-      if (lo) return 1;
-      return 0;
+    function buildMonths() {
+      const cur = monthSel.value || String(new Date().getMonth() + 1);
+      monthSel.textContent = "";
+      I18N.months().forEach((m, i) => monthSel.add(new Option(m, i + 1)));
+      monthSel.value = cur;
     }
 
     function selected() {
@@ -102,6 +99,11 @@
       try { localStorage.setItem("allergies", JSON.stringify(selected())); } catch (e) {}
     }
 
+    function updateCount() {
+      const n = selected().length;
+      document.getElementById("count").textContent = n ? t("count_sel", { n: n }) : t("count_none");
+    }
+
     function setAll(v) {
       document.querySelectorAll(".allergy").forEach(b => { b.checked = v; });
       save();
@@ -109,9 +111,20 @@
       render();
     }
 
-    function updateCount() {
-      const n = selected().length;
-      document.getElementById("count").textContent = n ? "(выбрано: " + n + ")" : "(не выбрано)";
+    function buildAllergyList(checked) {
+      box.textContent = "";
+      plantsList.forEach(p => {
+        const label = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "allergy";
+        cb.value = p.name;
+        cb.checked = checked.indexOf(p.name) >= 0;
+        cb.onchange = () => { save(); updateCount(); render(); };
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(" " + I18N.plant(p.name)));
+        box.appendChild(label);
+      });
     }
 
     function renderRisk() {
@@ -122,7 +135,7 @@
         let sc = 0;
         c.plants.forEach(p => {
           if (m >= p.start && m <= p.end && sel.indexOf(p.name) >= 0) {
-            sc = Math.max(sc, score(p.allergenicity));
+            sc = Math.max(sc, I18N.score(p.allergenicity));
           }
         });
         return { name: c.name, sc: sc };
@@ -133,21 +146,19 @@
       rows.forEach(r => {
         const b = document.createElement("button");
         b.className = "chip r" + r.sc + (r.name === current ? " on" : "");
-        b.textContent = r.name;
+        b.textContent = I18N.city(r.name);
         b.onclick = () => { current = r.name; render(); };
         chips.appendChild(b);
       });
 
-      const top = rows.filter(r => r.sc === 5).map(r => r.name);
+      const top = rows.filter(r => r.sc === 5).map(r => I18N.city(r.name));
       if (sel.length === 0) {
         high.className = "none";
-        high.textContent = "Выбери свои аллергии, чтобы увидеть риск";
+        high.textContent = t("pick_allergies");
         return;
       }
       high.className = top.length ? "bad" : "ok";
-      high.textContent = top.length
-        ? "Высокий риск: " + top.join(", ")
-        : "Высокого риска нет";
+      high.textContent = top.length ? t("high_risk") + top.join(", ") : t("no_high");
     }
 
     function renderDetail() {
@@ -159,17 +170,17 @@
       detail.style.display = "block";
       detail.textContent = "";
       const h = document.createElement("b");
-      h.textContent = city.name + ", " + months[m - 1].toLowerCase();
+      h.textContent = I18N.city(city.name) + ", " + I18N.months()[m - 1].toLowerCase();
       detail.appendChild(h);
       if (!list.length) {
         const d = document.createElement("div");
-        d.textContent = "Ничего из списка не цветёт";
+        d.textContent = t("nothing_blooms");
         detail.appendChild(d);
         return;
       }
       list.forEach(p => {
         const d = document.createElement("div");
-        d.textContent = p.name + (p.check ? "*" : "") + " · " + p.allergenicity.toLowerCase()
+        d.textContent = I18N.plant(p.name) + (p.check ? "*" : "") + " · " + I18N.allerg(p.allergenicity)
           + (sel.indexOf(p.name) >= 0 ? " ⚠" : "");
         detail.appendChild(d);
       });
@@ -177,37 +188,36 @@
 
     function render() { renderRisk(); renderDetail(); }
 
+    buildMonths();
+    monthSel.value = new Date().getMonth() + 1;
+    box.textContent = t("loading");
+    updateCount();
+
     fetch("data/pollen.json")
       .then(r => r.json())
       .then(d => {
         data = d;
         const seen = {};
-        const list = [];
         d.cities.forEach(c => c.plants.forEach(p => {
-          if (!seen[p.name]) { seen[p.name] = 1; list.push(p); }
+          if (!seen[p.name]) { seen[p.name] = 1; plantsList.push(p); }
         }));
-        list.sort((a, b) => a.start - b.start);
-        box.textContent = "";
-        list.forEach(p => {
-          const label = document.createElement("label");
-          const cb = document.createElement("input");
-          cb.type = "checkbox";
-          cb.className = "allergy";
-          cb.value = p.name;
-          cb.checked = saved.indexOf(p.name) >= 0;
-          cb.onchange = () => {
-            save();
-            updateCount();
-            render();
-          };
-          label.appendChild(cb);
-          label.appendChild(document.createTextNode(" " + p.name));
-          box.appendChild(label);
-        });
+        plantsList.sort((a, b) => a.start - b.start);
+        buildAllergyList(saved);
         updateCount();
         render();
       })
-      .catch(() => { box.textContent = "Не удалось загрузить данные."; });
+      .catch(() => { box.textContent = t("load_error"); });
+
+    window.onLangChange = () => {
+      buildMonths();
+      if (data) {
+        buildAllergyList(selected());
+        updateCount();
+        render();
+      } else {
+        updateCount();
+      }
+    };
 
     monthSel.onchange = render;
     document.getElementById("selAll").onclick = () => setAll(true);
