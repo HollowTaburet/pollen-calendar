@@ -6,22 +6,29 @@
   <title>Анализ фото растения</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <nav><a href="index.html">Календарь</a> | <a href="photo.html">Фото</a> | <a href="map.html">Карта</a></nav>
-  <h1>Анализ фото растения</h1>
+<body data-page="photo">
+  <nav>
+    <a href="index.html" data-i18n="nav_calendar">Календарь</a>
+    <a href="photo.html" data-i18n="nav_photo">Фото</a>
+    <a href="map.html" data-i18n="nav_map">Карта</a>
+  </nav>
 
-  <p><b>Мои аллергии:</b> <span id="mine"></span> (<a href="index.html">изменить в календаре</a>)</p>
+  <h1 data-i18n="h1_photo">Анализ фото растения</h1>
 
-  <h3>Фото растения</h3>
+  <p><b data-i18n="photo_mine">Мои аллергии:</b> <span id="mine"></span>
+    (<a href="index.html" data-i18n="photo_change">изменить в календаре</a>)</p>
+
+  <h3 data-i18n="photo_h3">Фото растения</h3>
   <input type="file" id="file" accept="image/*"><br>
   <img id="preview" style="max-width:100%; max-height:300px; display:none; margin-top:10px"><br>
-  <button id="go">Анализировать</button>
+  <button id="go" data-i18n="analyze">Анализировать</button>
   <p id="out"></p>
 
-  <p><small>Фото остаётся только в твоём браузере и никуда не отправляется.
-  Аллергии хранятся только в этом браузере. Это не медицинская рекомендация.</small></p>
+  <p><small data-i18n="photo_note"></small></p>
 
+  <script src="i18n.js"></script>
   <script>
+    const t = I18N.t;
     const file = document.getElementById("file");
     const preview = document.getElementById("preview");
     const out = document.getElementById("out");
@@ -29,7 +36,12 @@
 
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem("allergies") || "[]"); } catch (e) {}
-    mine.textContent = saved.length ? saved.join(", ") : "не выбраны";
+
+    function names() {
+      return saved.length ? saved.map(n => I18N.plant(n)).join(", ") : t("not_selected");
+    }
+    function showMine() { mine.textContent = names(); }
+    showMine();
 
     file.onchange = () => {
       const f = file.files[0];
@@ -39,10 +51,11 @@
     };
 
     document.getElementById("go").onclick = () => {
-      if (!file.files[0]) { out.textContent = "Сначала выбери фото."; return; }
-      out.textContent = "ИИ пока не подключён. Здесь появится название растения и "
-        + "сравнение с твоими аллергиями: " + (saved.length ? saved.join(", ") : "не выбраны") + ".";
+      if (!file.files[0]) { out.textContent = t("need_photo"); return; }
+      out.textContent = t("ai_stub") + names() + ".";
     };
+
+    window.onLangChange = () => { showMine(); out.textContent = ""; };
   </script>
 </body>
 </html>
