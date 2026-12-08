@@ -22,6 +22,8 @@
       photo_note: "Фото остаётся только в твоём браузере и никуда не отправляется. Аллергии хранятся только в этом браузере. Это не медицинская рекомендация.",
       map_note: "Сроки ориентировочные и общие для Казахстана. Не медицинская рекомендация.",
       map_blooms: "Цветёт:", map_none: "ничего из списка",
+      map_mine: "Мои аллергены", map_more: "Ещё растения: {n}", map_no_mine: "Из выбранных ничего не цветёт",
+      map_pick: "Выбери аллергии в календаре, чтобы увидеть риск",
       footer: "Студенческий проект по биотехнологии. Данные ориентировочные, не медицинская рекомендация.",
       feedback: "Обратная связь"
     },
@@ -47,6 +49,8 @@
       photo_note: "The photo stays in your browser and is not sent anywhere. Allergies are stored only in this browser. This is not medical advice.",
       map_note: "Dates are approximate and general for Kazakhstan. Not medical advice.",
       map_blooms: "Blooming:", map_none: "nothing from the list",
+      map_mine: "My allergens", map_more: "More plants: {n}", map_no_mine: "None of your selected allergens are blooming",
+      map_pick: "Select your allergies in the calendar to see the risk",
       footer: "Student biotechnology project. Data is approximate, not medical advice.",
       feedback: "Feedback"
     },
@@ -72,17 +76,19 @@
       photo_note: "Фото тек сенің браузеріңде қалады және ешқайда жіберілмейді. Аллергиялар тек осы браузерде сақталады. Бұл медициналық кеңес емес.",
       map_note: "Мерзімдер шамамен және бүкіл Қазақстан үшін жалпы. Медициналық кеңес емес.",
       map_blooms: "Гүлдейді:", map_none: "тізімнен ештеңе жоқ",
+      map_mine: "Менің аллергендерім", map_more: "Басқа өсімдіктер: {n}", map_no_mine: "Таңдалған аллергендердің ешқайсысы гүлдемейді",
+      map_pick: "Қауіпті көру үшін күнтізбеде аллергияларыңды таңда",
       footer: "Биотехнология бойынша студенттік жоба. Деректер шамамен, медициналық кеңес емес.",
       feedback: "Кері байланыс"
     }
   };
-
+ 
   var MONTHS = {
     ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
     en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     kk: ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"]
   };
-
+ 
   // [English, Kazakh]
   var PLANTS = {
     "Вяз": ["Elm", "Қарағаш"],
@@ -105,7 +111,7 @@
     "Циклахена": ["Cyclachaena", "Циклахена"],
     "Амброзия": ["Ragweed", "Амброзия"]
   };
-
+ 
   var CITIES = {
     "Астана": ["Astana", "Астана"], "Алматы": ["Almaty", "Алматы"], "Шымкент": ["Shymkent", "Шымкент"],
     "Кокшетау": ["Kokshetau", "Көкшетау"], "Костанай": ["Kostanay", "Қостанай"],
@@ -115,16 +121,16 @@
     "Тараз": ["Taraz", "Тараз"], "Кызылорда": ["Kyzylorda", "Қызылорда"], "Туркестан": ["Turkistan", "Түркістан"],
     "Актобе": ["Aktobe", "Ақтөбе"], "Уральск": ["Oral", "Орал"], "Атырау": ["Atyrau", "Атырау"], "Актау": ["Aktau", "Ақтау"]
   };
-
+ 
   var ALLERG = {
     ru: ["", "низкая", "низкая–умеренная", "умеренная", "умеренная–высокая", "высокая"],
     en: ["", "low", "low–moderate", "moderate", "moderate–high", "high"],
     kk: ["", "төмен", "төмен–орташа", "орташа", "орташа–жоғары", "жоғары"]
   };
-
+ 
   var L = "ru";
   try { var s0 = localStorage.getItem("lang"); if (s0 && D[s0]) L = s0; } catch (e) {}
-
+ 
   function t(key, vars) {
     var s = (D[L] && D[L][key]) || D.ru[key] || key;
     if (vars) Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); });
@@ -145,7 +151,7 @@
     if (lo) return 1;
     return 0;
   }
-
+ 
   // меню-переключатель
   var nav = document.querySelector("nav");
   var langBox = null;
@@ -164,7 +170,7 @@
   footer.appendChild(f1);
   footer.appendChild(f2);
   document.body.appendChild(footer);
-
+ 
   if (nav) {
     langBox = document.createElement("span");
     langBox.className = "lang";
@@ -178,7 +184,7 @@
     });
     nav.appendChild(langBox);
   }
-
+ 
   function apply() {
     document.documentElement.lang = L;
     var page = document.body.getAttribute("data-page");
@@ -198,7 +204,7 @@
       });
     }
   }
-
+ 
   function setLang(l) {
     if (!D[l]) return;
     L = l;
@@ -206,7 +212,7 @@
     apply();
     if (typeof window.onLangChange === "function") window.onLangChange();
   }
-
+ 
   window.I18N = {
     t: t,
     plant: function (n) { return pick(PLANTS, n); },
@@ -216,6 +222,7 @@
     score: score,
     setLang: setLang
   };
-
+ 
   apply();
 })();
+ 
