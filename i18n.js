@@ -1,7 +1,7 @@
 (function () {
   var D = {
     ru: {
-      brand: "Пыльцевой календарь", badge: "Проект по биотехнологии",
+      brand: "Пыльцевой календарь", badge: "",
       nav_calendar: "Календарь", nav_photo: "Фото", nav_map: "Карта",
       title_index: "Пыльцевой календарь Казахстана", h1_index: "Пыльцевой календарь Казахстана",
       title_photo: "Анализ фото растения", h1_photo: "Анализ фото растения",
@@ -28,7 +28,7 @@
       feedback: "Обратная связь"
     },
     en: {
-      brand: "Pollen Calendar", badge: "Biotechnology project",
+      brand: "Pollen Calendar", badge: "",
       nav_calendar: "Calendar", nav_photo: "Photo", nav_map: "Map",
       title_index: "Pollen Calendar of Kazakhstan", h1_index: "Pollen Calendar of Kazakhstan",
       title_photo: "Plant Photo Analysis", h1_photo: "Plant Photo Analysis",
@@ -55,7 +55,7 @@
       feedback: "Feedback"
     },
     kk: {
-      brand: "Тозаң күнтізбесі", badge: "Биотехнология жобасы",
+      brand: "Тозаң күнтізбесі", badge: "",
       nav_calendar: "Күнтізбе", nav_photo: "Фото", nav_map: "Карта",
       title_index: "Қазақстанның тозаң күнтізбесі", h1_index: "Қазақстанның тозаң күнтізбесі",
       title_photo: "Өсімдік фотосын талдау", h1_photo: "Өсімдік фотосын талдау",
