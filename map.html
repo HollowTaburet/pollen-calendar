@@ -7,6 +7,16 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0; font-size: 0.85rem; }
+    .leaflet-popup-content { margin: 12px 14px; }
+    .leaflet-popup-content details { background: none; border: none; box-shadow: none; padding: 0; margin: 8px 0 0; }
+    .leaflet-popup-content summary { font-size: 0.9rem; color: #15803d; font-weight: 600; }
+    .pp-line { padding: 1px 0; }
+    .pp-title { margin: 6px 0 2px; font-weight: 700; }
+    .pp-note { color: #4b5563; }
+  </style>
 </head>
 <body data-page="map">
   <nav>
@@ -17,14 +27,30 @@
 
   <h1 data-i18n="h1_map">Карта цветения</h1>
 
-  <label><span data-i18n="month_label">Месяц:</span> <select id="month"></select></label>
-  <div id="map" style="height:500px; margin-top:10px"></div>
+  <p>
+    <label><span data-i18n="month_label">Месяц:</span> <select id="month"></select></label>
+    &nbsp; <b data-i18n="photo_mine">Мои аллергии:</b> <span id="mine"></span>
+    (<a href="index.html" data-i18n="photo_change">изменить в календаре</a>)
+  </p>
+
+  <div id="map" style="height:500px"></div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#9ca3af"></i><span data-i18n="lg_none">нет</span></span>
+    <span><i class="dot" style="background:#65a30d"></i><span data-i18n="lg_low">низкий</span></span>
+    <span><i class="dot" style="background:#eab308"></i><span data-i18n="lg_mid">умеренный</span></span>
+    <span><i class="dot" style="background:#f97316"></i><span data-i18n="lg_midhigh">умеренно-высокий</span></span>
+    <span><i class="dot" style="background:#dc2626"></i><span data-i18n="lg_high">высокий</span></span>
+  </div>
+
   <p><small data-i18n="map_note"></small></p>
 
   <script src="i18n.js"></script>
   <script>
     const t = I18N.t;
+    const COLORS = ["#9ca3af", "#65a30d", "#84cc16", "#eab308", "#f97316", "#dc2626"];
     const monthSel = document.getElementById("month");
+    const mineEl = document.getElementById("mine");
 
     function buildMonths() {
       const cur = monthSel.value || String(new Date().getMonth() + 1);
@@ -34,6 +60,10 @@
     }
     buildMonths();
 
+    function selected() {
+      try { return JSON.parse(localStorage.getItem("allergies") || "[]"); } catch (e) { return []; }
+    }
+
     const map = L.map("map").setView([48.0, 67.0], 5);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap"
@@ -41,18 +71,83 @@
     const layer = L.layerGroup().addTo(map);
     let data;
 
+    function line(x) {
+      const d = document.createElement("div");
+      d.className = "pp-line";
+      const dot = document.createElement("i");
+      dot.className = "dot";
+      dot.style.background = COLORS[x.sc];
+      d.appendChild(dot);
+      d.appendChild(document.createTextNode(
+        I18N.plant(x.p.name) + (x.p.check ? "*" : "") + " · " + I18N.allerg(x.p.allergenicity)));
+      return d;
+    }
+
+    function note(text) {
+      const d = document.createElement("div");
+      d.className = "pp-note";
+      d.textContent = text;
+      return d;
+    }
+
+    function popup(it, sel) {
+      const root = document.createElement("div");
+      const h = document.createElement("b");
+      h.textContent = I18N.city(it.c.name);
+      root.appendChild(h);
+
+      if (!it.mine.length && !it.other.length) {
+        root.appendChild(note(t("nothing_blooms")));
+        return root;
+      }
+
+      if (sel.length === 0) {
+        root.appendChild(note(t("map_pick")));
+      } else {
+        const title = document.createElement("div");
+        title.className = "pp-title";
+        title.textContent = t("map_mine");
+        root.appendChild(title);
+        if (it.mine.length) it.mine.forEach(x => root.appendChild(line(x)));
+        else root.appendChild(note(t("map_no_mine")));
+      }
+
+      if (it.other.length) {
+        const det = document.createElement("details");
+        const sum = document.createElement("summary");
+        sum.textContent = t("map_more", { n: it.other.length });
+        det.appendChild(sum);
+        it.other.forEach(x => det.appendChild(line(x)));
+        root.appendChild(det);
+      }
+      return root;
+    }
+
     function render() {
       if (!data) return;
-      layer.clearLayers();
       const m = Number(monthSel.value);
-      data.cities.forEach(c => {
-        if (c.lat === undefined) return;
-        const list = c.plants.filter(p => m >= p.start && m <= p.end);
-        const names = list.length
-          ? list.map(p => I18N.plant(p.name) + " (" + I18N.allerg(p.allergenicity) + ")").join("<br>")
-          : t("map_none");
-        L.marker([c.lat, c.lon]).addTo(layer)
-          .bindPopup("<b>" + I18N.city(c.name) + "</b><br>" + t("map_blooms") + "<br>" + names);
+      const sel = selected();
+      mineEl.textContent = sel.length ? t("count_sel", { n: sel.length }) : t("count_none");
+
+      const items = data.cities.filter(c => c.lat !== undefined).map(c => {
+        const bloom = c.plants
+          .filter(p => m >= p.start && m <= p.end)
+          .map(p => ({ p: p, sc: I18N.score(p.allergenicity), mine: sel.indexOf(p.name) >= 0 }));
+        const mine = bloom.filter(x => x.mine).sort((a, b) => b.sc - a.sc);
+        const other = bloom.filter(x => !x.mine).sort((a, b) => b.sc - a.sc);
+        return { c: c, mine: mine, other: other, sc: mine.length ? mine[0].sc : 0 };
+      });
+      items.sort((a, b) => a.sc - b.sc);
+
+      layer.clearLayers();
+      items.forEach(it => {
+        L.circleMarker([it.c.lat, it.c.lon], {
+          radius: 12, color: "#ffffff", weight: 2,
+          fillColor: COLORS[it.sc], fillOpacity: 0.95
+        })
+          .addTo(layer)
+          .bindTooltip(I18N.city(it.c.name))
+          .bindPopup(popup(it, sel), { maxWidth: 280 });
       });
     }
 
