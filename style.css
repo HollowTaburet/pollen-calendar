@@ -225,3 +225,4 @@ nav .lang button.on { background: var(--lime); color: var(--green-950); border-c
   h1::before { display: none; }
   nav::before { width: 100%; margin-bottom: 2px; }
 }
+h1::after { display: none !important; }
