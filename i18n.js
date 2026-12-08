@@ -193,9 +193,6 @@
       el.textContent = t(el.getAttribute("data-i18n"));
     });
     if (nav) nav.setAttribute("data-brand", "🌿 " + t("brand"));
-    document.querySelectorAll("h1").forEach(function (h) {
-      h.setAttribute("data-badge", "🧬 " + t("badge"));
-    });
     f1.textContent = t("footer");
     fb.textContent = t("feedback") + ": TG ";
     if (langBox) {
