@@ -101,7 +101,6 @@ h1::after {
   background: var(--lime);
   border-radius: 999px;
 }
-h1:not([data-badge])::after { display: none; }
 h2, h3 { color: var(--green-900); font-weight: 800; }
 
 /* ---------- Поля и кнопки ---------- */
