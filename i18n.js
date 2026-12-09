@@ -1,7 +1,7 @@
 (function () {
   var D = {
     ru: {
-      brand: "Пыльцевой календарь", badge: "",
+      brand: "Пыльцевой календарь", badge: "Проект по биотехнологии",
       nav_calendar: "Календарь", nav_photo: "Фото", nav_map: "Карта",
       title_index: "Пыльцевой календарь Казахстана", h1_index: "Пыльцевой календарь Казахстана",
       title_photo: "Анализ фото растения", h1_photo: "Анализ фото растения",
@@ -24,11 +24,13 @@
       map_blooms: "Цветёт:", map_none: "ничего из списка",
       map_mine: "Мои аллергены", map_more: "Ещё растения: {n}", map_no_mine: "Из выбранных ничего не цветёт",
       map_pick: "Выбери аллергии в календаре, чтобы увидеть риск",
+      wx_toggle: "Показывать ветер на карте (стрелка: куда несёт пыльцу)", wx_now: "Погода сейчас", wx_wind: "Ветер", wx_kmh: "км/ч",
+      wx_from: "откуда", wx_carry: "Перенос пыльцы", wx_calm: "штиль, перенос слабый", wx_precip: "осадки", wx_mm: "мм",
       footer: "Студенческий проект по биотехнологии. Данные ориентировочные, не медицинская рекомендация.",
       feedback: "Обратная связь"
     },
     en: {
-      brand: "Pollen Calendar", badge: "",
+      brand: "Pollen Calendar", badge: "Biotechnology project",
       nav_calendar: "Calendar", nav_photo: "Photo", nav_map: "Map",
       title_index: "Pollen Calendar of Kazakhstan", h1_index: "Pollen Calendar of Kazakhstan",
       title_photo: "Plant Photo Analysis", h1_photo: "Plant Photo Analysis",
@@ -51,11 +53,13 @@
       map_blooms: "Blooming:", map_none: "nothing from the list",
       map_mine: "My allergens", map_more: "More plants: {n}", map_no_mine: "None of your selected allergens are blooming",
       map_pick: "Select your allergies in the calendar to see the risk",
+      wx_toggle: "Show wind on the map (arrow: where pollen is carried)", wx_now: "Weather now", wx_wind: "Wind", wx_kmh: "km/h",
+      wx_from: "from", wx_carry: "Pollen carried to", wx_calm: "calm, weak transport", wx_precip: "precipitation", wx_mm: "mm",
       footer: "Student biotechnology project. Data is approximate, not medical advice.",
       feedback: "Feedback"
     },
     kk: {
-      brand: "Тозаң күнтізбесі", badge: "",
+      brand: "Тозаң күнтізбесі", badge: "Биотехнология жобасы",
       nav_calendar: "Күнтізбе", nav_photo: "Фото", nav_map: "Карта",
       title_index: "Қазақстанның тозаң күнтізбесі", h1_index: "Қазақстанның тозаң күнтізбесі",
       title_photo: "Өсімдік фотосын талдау", h1_photo: "Өсімдік фотосын талдау",
@@ -78,17 +82,19 @@
       map_blooms: "Гүлдейді:", map_none: "тізімнен ештеңе жоқ",
       map_mine: "Менің аллергендерім", map_more: "Басқа өсімдіктер: {n}", map_no_mine: "Таңдалған аллергендердің ешқайсысы гүлдемейді",
       map_pick: "Қауіпті көру үшін күнтізбеде аллергияларыңды таңда",
+      wx_toggle: "Картада желді көрсету (көрсеткі: тозаң қайда ұшады)", wx_now: "Қазіргі ауа райы", wx_wind: "Жел", wx_kmh: "км/сағ",
+      wx_from: "қайдан", wx_carry: "Тозаң тасымалы", wx_calm: "тыныш, тасымал әлсіз", wx_precip: "жауын-шашын", wx_mm: "мм",
       footer: "Биотехнология бойынша студенттік жоба. Деректер шамамен, медициналық кеңес емес.",
       feedback: "Кері байланыс"
     }
   };
- 
+
   var MONTHS = {
     ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
     en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     kk: ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"]
   };
- 
+
   // [English, Kazakh]
   var PLANTS = {
     "Вяз": ["Elm", "Қарағаш"],
@@ -111,7 +117,7 @@
     "Циклахена": ["Cyclachaena", "Циклахена"],
     "Амброзия": ["Ragweed", "Амброзия"]
   };
- 
+
   var CITIES = {
     "Астана": ["Astana", "Астана"], "Алматы": ["Almaty", "Алматы"], "Шымкент": ["Shymkent", "Шымкент"],
     "Кокшетау": ["Kokshetau", "Көкшетау"], "Костанай": ["Kostanay", "Қостанай"],
@@ -121,16 +127,22 @@
     "Тараз": ["Taraz", "Тараз"], "Кызылорда": ["Kyzylorda", "Қызылорда"], "Туркестан": ["Turkistan", "Түркістан"],
     "Актобе": ["Aktobe", "Ақтөбе"], "Уральск": ["Oral", "Орал"], "Атырау": ["Atyrau", "Атырау"], "Актау": ["Aktau", "Ақтау"]
   };
- 
+
   var ALLERG = {
     ru: ["", "низкая", "низкая–умеренная", "умеренная", "умеренная–высокая", "высокая"],
     en: ["", "low", "low–moderate", "moderate", "moderate–high", "high"],
     kk: ["", "төмен", "төмен–орташа", "орташа", "орташа–жоғары", "жоғары"]
   };
- 
+
+  var COMPASS = {
+    ru: ["север","северо-восток","восток","юго-восток","юг","юго-запад","запад","северо-запад"],
+    en: ["north","north-east","east","south-east","south","south-west","west","north-west"],
+    kk: ["солтүстік","солтүстік-шығыс","шығыс","оңтүстік-шығыс","оңтүстік","оңтүстік-батыс","батыс","солтүстік-батыс"]
+  };
+
   var L = "ru";
   try { var s0 = localStorage.getItem("lang"); if (s0 && D[s0]) L = s0; } catch (e) {}
- 
+
   function t(key, vars) {
     var s = (D[L] && D[L][key]) || D.ru[key] || key;
     if (vars) Object.keys(vars).forEach(function (k) { s = s.replace("{" + k + "}", vars[k]); });
@@ -151,7 +163,7 @@
     if (lo) return 1;
     return 0;
   }
- 
+
   // меню-переключатель
   var nav = document.querySelector("nav");
   var langBox = null;
@@ -170,7 +182,7 @@
   footer.appendChild(f1);
   footer.appendChild(f2);
   document.body.appendChild(footer);
- 
+
   if (nav) {
     langBox = document.createElement("span");
     langBox.className = "lang";
@@ -184,7 +196,7 @@
     });
     nav.appendChild(langBox);
   }
- 
+
   function apply() {
     document.documentElement.lang = L;
     var page = document.body.getAttribute("data-page");
@@ -193,6 +205,9 @@
       el.textContent = t(el.getAttribute("data-i18n"));
     });
     if (nav) nav.setAttribute("data-brand", "🌿 " + t("brand"));
+    document.querySelectorAll("h1").forEach(function (h) {
+      h.setAttribute("data-badge", "🧬 " + t("badge"));
+    });
     f1.textContent = t("footer");
     fb.textContent = t("feedback") + ": TG ";
     if (langBox) {
@@ -201,7 +216,7 @@
       });
     }
   }
- 
+
   function setLang(l) {
     if (!D[l]) return;
     L = l;
@@ -209,17 +224,17 @@
     apply();
     if (typeof window.onLangChange === "function") window.onLangChange();
   }
- 
+
   window.I18N = {
     t: t,
     plant: function (n) { return pick(PLANTS, n); },
     city: function (n) { return pick(CITIES, n); },
     allerg: function (a) { return ALLERG[L][score(a)] || a; },
     months: function () { return MONTHS[L]; },
+    compass: function (deg) { return COMPASS[L][Math.round(((deg % 360) + 360) % 360 / 45) % 8]; },
     score: score,
     setLang: setLang
   };
- 
+
   apply();
 })();
- 
